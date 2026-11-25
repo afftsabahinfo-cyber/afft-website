@@ -1,3 +1,4 @@
+import { CustomerStoryGrid } from "@/components/CustomerStoryGrid";
 import type { Metadata } from "next";
 import {
   PageFinalCta,
@@ -17,9 +18,10 @@ const leadStory = customerStories[0];
 export const metadata: Metadata = {
   title: "AFFT Customer Stories | Real Sabah Camping and Travel Support",
   description:
-    "Real AFFT customer stories from Explorer Camp, private car charter and Sabah outdoor support. See what guests actually book before WhatsApping AFFT.",
+    "Real AFFT trips in Sabah: mountain-view camping with private charter, Daralamas river scenery and a four-person Kinabalu ATV experience. See actual trip photos and plan yours on WhatsApp.",
   alternates: {
     canonical: "/customer-stories",
+    languages: { en: "/customer-stories", "zh-Hans": "/zh/customer-stories", "x-default": "/customer-stories" },
   },
   openGraph: {
     title: "AFFT Customer Stories",
@@ -75,49 +77,10 @@ export default function CustomerStoriesPage() {
         <SectionHeading
           small="Real Examples"
           big="What guests actually booked with AFFT."
-          text="Each story should help future guests understand what they are asking about before they WhatsApp."
+          text="Real camps, mountain views and outdoor days from AFFT trips in Sabah."
         />
 
-        <div className="grid gap-8 xl:grid-cols-2">
-          {customerStories.map((story) => (
-            <article
-              key={story.slug}
-              className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5"
-            >
-              <img
-                src={story.image}
-                alt={story.en.imageAlt}
-                className="h-80 w-full object-cover"
-              />
-              <div className="p-8">
-                <p className="text-sm font-bold uppercase tracking-[0.28em] text-[#F3922B]">
-                  {story.en.eyebrow}
-                </p>
-                <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-                  {story.en.title}
-                </h2>
-                <p className="mt-5 text-white/72">{story.en.text}</p>
-                <p className="mt-4 text-white/55">{story.en.detail}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={story.en.href}
-                    className="rounded-full border border-white/15 px-6 py-3 font-bold text-white"
-                  >
-                    {story.en.cta}
-                  </a>
-                  <a
-                    href={makeWhatsappLink(story.en.whatsappText)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="rounded-full bg-[#F3922B] px-6 py-3 font-bold text-black"
-                  >
-                    Ask AFFT
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <CustomerStoryGrid />
       </section>
 
       <section className="bg-[#182015] px-6 py-20 md:px-10">

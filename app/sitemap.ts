@@ -80,7 +80,7 @@ function bilingualEntries(
 
   return [englishPath, chinesePath].map((path) => ({
     url: absolute(path),
-    lastModified: conversionPages.has(path) ? "2026-10-05" : lastModified,
+    lastModified: ["", "/zh", "/customer-stories", "/zh/customer-stories"].includes(path) ? "2026-11-26" : conversionPages.has(path) ? "2026-10-05" : lastModified,
     alternates: { languages },
     images,
   }));

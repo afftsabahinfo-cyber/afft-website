@@ -1,3 +1,4 @@
+import { CustomerStoryGrid } from "@/components/CustomerStoryGrid";
 import type { Metadata } from "next";
 import {
   ZhPageFinalCta,
@@ -5,19 +6,19 @@ import {
   ZhSiteFooter,
   ZhSiteTopNav,
 } from "@/components/ZhPageSections";
-import { customerStories } from "@/lib/customer-stories-data";
 import { makeWhatsappLink } from "@/lib/rent-it-data";
 import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
   title: "AFFT 真实案例 | 中文 Customer Stories",
   description:
-    "AFFT 中文真实案例页面，展示 Explorer Camp 露营和 Tiggo 8 Pro 包车，让中文旅客看见实际体验。",
+    "看 AFFT 沙巴真实行程：神山景观露营与私人包车、Daralamas 河谷，以及四人 Kinabalu ATV 体验。真实照片与 WhatsApp 行程询问。",
   alternates: {
     canonical: "/zh/customer-stories",
     languages: {
       en: "/customer-stories",
       "zh-Hans": "/zh/customer-stories",
+      "x-default": "/customer-stories",
     },
   },
 };
@@ -46,49 +47,10 @@ export default function ZhCustomerStoriesPage() {
       <section className="mx-auto max-w-7xl px-6 pb-20 md:px-10">
         <ZhSectionHeading
           small="Customer Stories"
-          big="从真实照片开始，降低询问前的不确定感。"
+          big="真实营地、神山景色，还有河谷与 ATV 的一天。"
         />
 
-        <div className="grid gap-8 xl:grid-cols-2">
-          {customerStories.map((story) => (
-            <article
-              key={story.slug}
-              className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5"
-            >
-              <img
-                src={story.image}
-                alt={story.zh.imageAlt}
-                className="h-[22rem] w-full object-cover"
-              />
-              <div className="p-8 md:p-10">
-                <p className="text-sm font-bold uppercase tracking-[0.28em] text-[#F3922B]">
-                  {story.zh.eyebrow}
-                </p>
-                <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-                  {story.zh.title}
-                </h2>
-                <p className="mt-5 text-white/72">{story.zh.text}</p>
-                <p className="mt-4 text-white/60">{story.zh.detail}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={story.zh.href}
-                    className="inline-flex rounded-full bg-[#F3922B] px-6 py-3 font-bold text-black"
-                  >
-                    {story.zh.cta}
-                  </a>
-                  <a
-                    href={makeWhatsappLink(story.zh.whatsappText)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex rounded-full border border-white/15 px-6 py-3 font-bold text-white"
-                  >
-                    WhatsApp 询问
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <CustomerStoryGrid zh />
 
         <div className="mt-16">
           <ZhPageFinalCta

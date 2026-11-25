@@ -20,6 +20,7 @@ test("the SEO page system generates one English and one Chinese page for every a
   const chineseProductSlugs = new Set(chineseParams.map((item) => item.slug));
   const activeCount = activeRentItSeoProducts.length;
 
+  assert.ok(typeof identity.version === "string");
   assert.match(identity.version, /^\d+(?:\.\d+)*$/);
   assert.equal(identity.activeCount, activeCount);
   assert.equal(new Set(activeRentItSeoProducts.map((item) => item.slug)).size, activeCount);

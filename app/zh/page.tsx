@@ -1,3 +1,4 @@
+import { CustomerStoryGrid } from "@/components/CustomerStoryGrid";
 import { CampingHomeGrid } from "@/components/CampingSeries";
 import type { Metadata } from "next";
 import { AfftBrand, AfftLogoMark } from "@/components/AfftBrand";
@@ -105,44 +106,6 @@ const travelServices = [
 ] as const;
 
 const rentItSeries = zhRentSeries;
-
-const explorerCampRm599Story = {
-  image:
-    "/images/customer-stories/explorer-camp-rm599/explorer-camp-rm599-group-01-blur.webp",
-  imageAlt: "AFFT RM599 Explorer Camp 真实露营现场",
-  eyebrow: "真实露营案例",
-  title: "最近一次 Explorer Camp 预订，让 RM599 套餐不只是海报上的感觉。",
-  description:
-    "这次 Explorer Camp 真实案例，让客人看到 RM599 套餐落地后的样子：现成遮棚、帐篷、桌椅布置，以及更慢节奏的 2 天 1 夜沙巴户外体验。",
-  detail:
-    "客人可以先拥有一个完整的 AFFT 露营基础，再根据需要加上交通、额外装备或更完整的路线安排。这也是 Explorer Camp 很适合第一次想舒服体验户外的人。",
-  href: "/zh/packages/explorer-camp",
-  hrefLabel: "查看 Explorer Camp",
-  whatsapp: makeWhatsappLink(
-    "你好，我想了解 RM599 Explorer Camp 套餐。"
-  ),
-  whatsappLabel: "咨询 RM599 Explorer Camp",
-};
-
-const tiggo8ProCharterStory = {
-  image:
-    "/images/customer-stories/tiggo-8-pro-charter/tiggo-8-pro-charter-group-01-privacy-watermarked.webp",
-  imageAlt: "AFFT Tiggo 8 Pro 包车服务真实案例",
-  eyebrow: "私人包车案例",
-  title: "有一组客人用 AFFT Tiggo 8 Pro Charter，让沙巴高地路线走得更顺。",
-  description:
-    "这次路线使用了 AFFT 的 Tiggo 8 Pro Charter 和私人包车支持，重点是更舒服地移动于机场、市区和凉爽高地之间，不是露营套餐案例。",
-  detail:
-    "这类安排很适合小团队、家庭，或想要更稳定、更舒适交通节奏的访客。尤其是山路、高地和多站点行程，会比自行安排更轻松。",
-  href: "#travel",
-  hrefLabel: "查看行程支持",
-  whatsapp: makeWhatsappLink(
-    "你好，我想了解 AFFT 的 Tiggo 8 Pro 包车和私人车服务。"
-  ),
-  whatsappLabel: "咨询 Tiggo 8 Pro 包车",
-};
-
-const customerStories = [explorerCampRm599Story, tiggo8ProCharterStory] as const;
 
 const browsePaths = [
   {
@@ -461,11 +424,8 @@ export default function ChineseHomePage() {
             big="更多真实案例，会让客人更相信自己订到的到底是什么。"
           />
 
-          <div className="grid gap-8 xl:grid-cols-2">
-            {customerStories.map((story) => (
-              <CustomerStoryCard key={story.title} story={story} />
-            ))}
-          </div>
+          <CustomerStoryGrid featured zh />
+          <a href="/zh/customer-stories" className="mt-8 inline-flex rounded-full border border-white/15 px-6 py-3 font-bold">查看所有真实案例</a>
         </section>
 
         <div className="mt-12 rounded-[2rem] border border-white/10 bg-[#182015] p-8 md:flex md:items-center md:justify-between md:gap-8">
@@ -642,59 +602,6 @@ function AboutCard({ title, text }: { title: string; text: string }) {
         {title}
       </p>
       <p className="mt-4 text-lg leading-8 text-white/72">{text}</p>
-    </article>
-  );
-}
-
-function CustomerStoryCard({
-  story,
-}: {
-  story: {
-    image: string;
-    imageAlt: string;
-    eyebrow: string;
-    title: string;
-    description: string;
-    detail: string;
-    href: string;
-    hrefLabel: string;
-    whatsapp: string;
-    whatsappLabel: string;
-  };
-}) {
-  return (
-    <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/5">
-      <img
-        src={story.image}
-        alt={story.imageAlt}
-        className="h-[22rem] w-full object-cover"
-      />
-
-      <div className="p-8 md:p-10">
-        <p className="text-sm font-bold uppercase tracking-[0.28em] text-[#F3922B]">
-          {story.eyebrow}
-        </p>
-        <h3 className="mt-4 text-3xl font-bold md:text-4xl">{story.title}</h3>
-        <p className="mt-5 text-white/72">{story.description}</p>
-        <p className="mt-4 text-white/60">{story.detail}</p>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={story.href}
-            className="inline-flex rounded-full bg-[#F3922B] px-6 py-3 font-bold text-black"
-          >
-            {story.hrefLabel}
-          </a>
-          <a
-            href={story.whatsapp}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex rounded-full border border-white/15 px-6 py-3 font-bold text-white"
-          >
-            {story.whatsappLabel}
-          </a>
-        </div>
-      </div>
     </article>
   );
 }
