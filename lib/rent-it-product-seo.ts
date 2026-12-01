@@ -10,6 +10,10 @@ import { rentItSeriesAnchor } from "@/lib/rent-it-series";
 export type RentItProductLocale = "en" | "zh-Hans";
 
 const siteUrl = "https://afft.club";
+const aeroCumulusShellSlug = "snow-peak-aero-cumulus-shell-tp-480";
+
+const aeroCumulusShellPhotoSource =
+  "https://ec.snowpeak.co.jp/item/SNP0126A0027?clr_id=101";
 
 const productDisplayImageOverrides: Record<string, string> = {
   "philips-tb8501-55l-outdoor-refrigerator-set":
@@ -92,12 +96,24 @@ export function getRentItProductPageCopy(
   locale: RentItProductLocale,
 ) {
   const price = formatRentItPrice(product, locale);
+  const isAeroCumulusShell = product.slug === aeroCumulusShellSlug;
+  const inclusions = product.confirmedInclusions?.filter(Boolean).slice(0, 5) ?? [];
+  const photoSource = isAeroCumulusShell ? aeroCumulusShellPhotoSource : undefined;
 
   if (locale === "zh-Hans") {
     return {
       eyebrow: `${product.series} · 沙巴租借`,
-      directAnswer: `在沙巴向 AFFT 租借 ${product.officialName}，${price}。不用购买整套装备，也能享受更舒服、更轻松的户外体验。`,
-      experience: "AFFT 把好产品租给客人，让露营、旅行和内容创作更容易开始。告诉我们日期、人数和用途，我们会帮你配对。",
+      directAnswer: isAeroCumulusShell
+        ? `在沙巴租借 ${product.officialName} 充气帐篷，${price}。适合家庭和自驾露营，配有大面积网窗，租借包含地布与气泵。`
+        : `在沙巴向 AFFT 租借 ${product.officialName}，${price}。不用购买整套装备，也能享受更舒服、更轻松的户外体验。`,
+      experience: isAeroCumulusShell
+        ? "收纳尺寸约 94 × 38 × 40 厘米，含气泵约 24 公斤。TPU 透明门、独立睡眠内帐及内垫需另询。"
+        : "AFFT 把好产品租给客人，让露营、旅行和内容创作更容易开始。告诉我们日期、人数和用途，我们会帮你配对。",
+      inclusions: isAeroCumulusShell
+        ? ["TP-480 充气帐篷（含外帐与内层帐布）", "地布", "手动气泵", "门檐支架", "风绳及收纳袋"]
+        : inclusions,
+      photoSource,
+      photoCredit: "产品照片：Snow Peak Japan",
       uses: getLocalizedRentItBestFor(
         product.bestFor,
         product.series,
@@ -124,8 +140,15 @@ export function getRentItProductPageCopy(
 
   return {
     eyebrow: `${product.series} · Sabah rental`,
-    directAnswer: `Rent ${product.officialName} from AFFT in Sabah — ${price}. Enjoy better gear without buying the full setup.`,
-    experience: firstUsefulSentence(product.publicDescription),
+    directAnswer: isAeroCumulusShell
+      ? `Rent the ${product.officialName} inflatable shelter in Sabah. ${price}, with a groundsheet and pump for family or car camping.`
+      : `Rent ${product.officialName} from AFFT in Sabah — ${price}. Enjoy better gear without buying the full setup.`,
+    experience: isAeroCumulusShell
+      ? "Mesh panels help with airflow. It packs to 94 × 38 × 40 cm and weighs about 24 kg with the pump. Ask AFFT separately if you need the optional TPU door set, a Shelter Inner Duo sleeping tent, or an inner mat."
+      : firstUsefulSentence(product.publicDescription),
+    inclusions,
+    photoSource,
+    photoCredit: "Product photo: Snow Peak Japan",
     uses: product.bestFor.slice(0, 4),
     price,
     priceLabel: "Public rental price",

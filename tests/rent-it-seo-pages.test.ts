@@ -178,6 +178,27 @@ test("the DJI Osmo 360 II has a public bilingual SEO page contract", () => {
   ]);
 });
 
+test("the Snow Peak TP-480 has bilingual product pages with public rental details and photo attribution", () => {
+  const product = activeRentItSeoProducts.find(
+    (item) => item.productId === "AFFT-RENT-TENT-006",
+  );
+
+  assert.ok(product);
+  assert.equal(product.series, "Tent Experience Series");
+  assert.equal(product.publicPrice, "From RM499 / day");
+  assert.equal(getRentItProductPath(product, "en"), "/rent-it/snow-peak-aero-cumulus-shell-tp-480");
+  assert.equal(getRentItProductPath(product, "zh-Hans"), "/zh/rent-it/snow-peak-aero-cumulus-shell-tp-480");
+  assert.match(getRentItProductDisplayImage(product), /^https:\/\/media\.afft\.club\/rent-it\/.+\.webp$/u);
+  const english = getRentItProductPageCopy(product, "en");
+  const chinese = getRentItProductPageCopy(product, "zh-Hans");
+  assert.ok(english.inclusions.includes("Manual air pump"));
+  assert.ok(chinese.inclusions.includes("手动气泵"));
+  assert.match(chinese.directAnswer, /充气帐篷.*RM499/u);
+  assert.match(english.experience, /Optional TPU door set/iu);
+  assert.equal(english.photoSource, "https://ec.snowpeak.co.jp/item/SNP0126A0027?clr_id=101");
+  assert.equal(chinese.photoSource, english.photoSource);
+});
+
 test("the public snapshot excludes private procurement prices", () => {
   const snapshot = readFileSync(
     new URL("../lib/rent-it-fallback-snapshot.json", import.meta.url),
@@ -186,7 +207,7 @@ test("the public snapshot excludes private procurement prices", () => {
 
   assert.doesNotMatch(
     snapshot,
-    /RM\s*(?:500|1,?500|2,?189|2,?419)|procurement|internalNote/iu,
+    /(?:RM|MYR)\s*(?:500|1,?500|2,?189|2,?419|8,?999)|procurement|internalNote/iu,
   );
 });
 

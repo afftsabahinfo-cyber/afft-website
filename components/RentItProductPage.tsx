@@ -114,7 +114,6 @@ export function RentItProductPage({
     isChinese ? "en" : "zh-Hans",
   );
   const seriesPath = getRentItSeriesPath(product, locale);
-  const inclusions = product.confirmedInclusions?.filter(Boolean).slice(0, 5) ?? [];
   const availability = isChinese
     ? "日期与数量需由 AFFT 确认。"
     : product.availability;
@@ -227,6 +226,11 @@ export function RentItProductPage({
                     : "AFFT confirms the set photo on WhatsApp. No placeholder product image is used."}
                 </div>
               )}
+              {copy.photoSource ? (
+                <a className="mt-3 inline-block text-sm text-white/70 underline" href={copy.photoSource}>
+                  {copy.photoCredit}
+                </a>
+              ) : null}
             </div>
           </div>
         </div>
@@ -245,9 +249,9 @@ export function RentItProductPage({
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <section className="rounded-[2rem] border border-white/10 bg-white/5 p-7">
             <h2 className="text-2xl font-bold">{copy.includedLabel}</h2>
-            {inclusions.length ? (
+            {copy.inclusions.length ? (
               <ul className="mt-5 grid gap-3 text-white/72">
-                {inclusions.map((item) => (
+                {copy.inclusions.map((item) => (
                   <li className="flex gap-3" key={item}>
                     <span aria-hidden="true" className="text-[#F3922B]">✓</span>
                     <span>{item}</span>

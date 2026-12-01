@@ -14,6 +14,8 @@ const chineseBestForByEnglish: Record<string, string> = {
   "Camping BBQ": "露营烧烤",
   "Outdoor cooking": "户外料理",
   "Family camping": "家庭露营",
+  "Sabah car camping": "沙巴自驾露营",
+  "Roomy covered camp living space": "宽敞的营地遮蔽空间",
   "Group camping": "团体露营",
   "Premium campsite table styling": "高级营地桌面布置",
   "Glamping setups": "Glamping 布置",
