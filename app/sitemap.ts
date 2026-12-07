@@ -96,14 +96,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       bilingualEntries(
         `/camping-spots/${region.id}`,
         `/zh/camping-spots/${region.id}`,
-        siteContentLastModified,
+        "2026-12-07",
       ),
     ),
     ...campsiteSpots.flatMap((spot) =>
       bilingualEntries(
         spot.href,
         spot.zhHref,
-        siteContentLastModified,
+        "2026-12-07",
         spot.photoUrl ? [absoluteImage(spot.photoUrl)] : undefined,
       ),
     ),
