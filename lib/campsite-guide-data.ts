@@ -1,7 +1,7 @@
 import { makeWhatsappLink } from "@/lib/rent-it-data";
+import { campsiteUpdates, newCampsites, reviewedFacebookDetails, reviewedWebSlugs, limitedSourceSlugs } from "@/lib/campsite-review-20261206";
 
-export const campsiteGuideLastReviewedAt = "2026-07-10";
-export const campsiteGuideNextReviewAt = "2026-10-08";
+export const campsiteGuideLastReviewedAt = "2026-12-07";
 
 export type CampsiteRegionId =
   | "kota-kinabalu"
@@ -36,7 +36,25 @@ export type CampsiteSpot = {
   status?: "active" | "closed";
   statusNote?: string;
   zhStatusNote?: string;
+  sourceCheckedAt?: string;
+  reviewStatus?: "reviewed" | "needs-confirmation";
+  reviewNote?: string;
+  zhReviewNote?: string;
+  operatorPhone?: string;
+  tiktokUrl?: string;
+  zhHighlight?: string;
+  zhBestFor?: string;
+  zhWatchOut?: string;
+  zhGearSuggestion?: string;
+  zhFeeNote?: string;
+  zhEntranceNote?: string;
+  hidePhoto?: boolean;
+  activityEvidence?: string;
+  zhActivityEvidence?: string;
+  activitySourceUrl?: string;
 };
+
+export type CampsiteListing = Pick<CampsiteSpot, "name" | "region" | "location" | "feeNote" | "entranceNote" | "sourceStatus" | "sourceLabel"> & Partial<CampsiteSpot>;
 
 export const campsiteRegionTabs: Array<{
   id: "all" | CampsiteRegionId;
@@ -99,9 +117,9 @@ export const campsiteRegionProfiles: Record<
     zhLabel: "Kota Belud",
     eyebrow: "Rivers, mountain views and family camping",
     summary:
-      "The strongest campsite cluster in the list. Best for river settings, Mount Kinabalu views, families and bigger friend groups.",
+      "River and mountain-view camps around Kota Belud, including Melangkap, Tambatuon and Kiau. Check the exact village and access road before travelling.",
     zhSummary:
-      "这份名单里最大的营地区。适合河边、神山景、家庭和朋友大队露营。",
+      "包括 Melangkap、Tambatuon 和 Kiau 一带的河边与山景营地；出发前先确认具体村落和进场路况。",
     driveFromKK: "About 1.5-2.5 hr from central KK",
     bestFor: "Families, friends, river camps, photo trips and longer weekend camps.",
     highlight: "Clear rivers, mountain views, wider village settings and stronger outdoor mood.",
@@ -1852,22 +1870,35 @@ export function slugifyCampsiteName(value: string) {
 }
 
 
-export const campsiteSpots: CampsiteSpot[] = rawSpots.map((spot) => {
+export const campsiteSpots: CampsiteSpot[] = [...rawSpots, ...newCampsites].map((original) => {
+  const slug = slugifyCampsiteName(original.name);
+  const update = campsiteUpdates[slug] ?? {};
+  const spot: CampsiteListing = { ...original, ...update };
+  const contact = reviewedFacebookDetails.find(([key]) => spot.facebookUrl?.toLowerCase().includes(key.toLowerCase()));
   const profile = campsiteRegionProfiles[spot.region];
-  const slug = slugifyCampsiteName(spot.name);
+  const sourceRead = Boolean(spot.facebookUrl) || reviewedWebSlugs.has(slug);
+  const reviewStatus = spot.reviewStatus ?? (sourceRead && !limitedSourceSlugs.has(slug) ? "reviewed" : "needs-confirmation");
 
   return {
-    ...spot,
-    slug,
-    href: `/camping-spots/${spot.region}/${slug}`,
-    zhHref: `/zh/camping-spots/${spot.region}/${slug}`,
     driveFromKK: profile.driveFromKK,
     bestFor: profile.bestFor,
     highlight: profile.highlight,
     watchOut: profile.watchOut,
     gearSuggestion: profile.gearSuggestion,
     photoNote: profile.photoNote,
-    photoUrl: spot.photoUrl ?? (spot.facebookUrl ? `/images/campsites/${slug}.webp` : undefined),
+    ...spot,
+    slug,
+    href: `/camping-spots/${spot.region}/${slug}`,
+    zhHref: `/zh/camping-spots/${spot.region}/${slug}`,
+    location: update.location ?? contact?.[2] ?? spot.location,
+    operatorPhone: spot.operatorPhone ?? contact?.[1],
+    sourceCheckedAt: spot.sourceCheckedAt ?? (sourceRead ? "2026-12-06" : undefined),
+    reviewStatus,
+    feeNote: "Confirm the current pitch or package price for your dates.",
+    entranceNote: "Confirm admission, child rates and activity charges separately.",
+    zhFeeNote: "请按日期确认现行营位或套餐收费。",
+    zhEntranceNote: "入场、儿童及活动费用请另行确认。",
+    photoUrl: spot.hidePhoto ? undefined : spot.photoUrl ?? (spot.facebookUrl ? `/images/campsites/${slug}.webp` : undefined),
   };
 });
 

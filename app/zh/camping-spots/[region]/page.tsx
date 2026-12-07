@@ -201,13 +201,7 @@ function CampsiteTile({
               {spot.driveFromKK}
             </span>
             <span className="rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-white/60">
-              {spot.sourceStatus === "web"
-                ? "公开资料"
-                : spot.sourceStatus === "community"
-                  ? "有照片"
-                  : spot.sourceStatus === "map"
-                    ? "地图列表"
-                    : "营地名单"}
+              {spot.activityEvidence ? "有经营动态来源" : "出发前确认"}
             </span>
           </div>
           <h2 className="mt-4 text-2xl font-bold">{spot.name}</h2>
@@ -260,7 +254,7 @@ function MissingPhotoFrame({ label }: { label: string }) {
 
 function regionHighlight(spot: (typeof campsiteRegions)[number]["spots"][number]) {
   const region = campsiteRegions.find((item) => item.id === spot.region);
-  return region?.profile.zhHighlight ?? spot.highlight;
+  return spot.zhHighlight ?? region?.profile.zhHighlight ?? spot.highlight;
 }
 
 function InfoPill({ label, value }: { label: string; value: string }) {

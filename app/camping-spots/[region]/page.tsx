@@ -201,13 +201,7 @@ function CampsiteTile({
               {spot.driveFromKK}
             </span>
             <span className="rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-white/60">
-              {spot.sourceStatus === "web"
-                ? "Public info"
-                : spot.sourceStatus === "community"
-                  ? "Photo available"
-                  : spot.sourceStatus === "map"
-                    ? "Map listed"
-                    : "Listed spot"}
+              {spot.activityEvidence ? "Activity source available" : "Confirm before travel"}
             </span>
           </div>
           <h2 className="mt-4 text-2xl font-bold">{spot.name}</h2>

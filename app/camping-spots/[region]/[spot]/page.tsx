@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import {
   campsiteRegions,
   campsiteSpots,
-  campsiteGuideLastReviewedAt,
-  campsiteGuideNextReviewAt,
   getCampsiteSpot,
   getCampsitePhotoCredit,
   makeCampsiteWhatsappLink,
@@ -276,7 +274,7 @@ export default async function CampsiteSpotPage({ params }: PageProps) {
             <InfoPill label="From KK" value={spot.driveFromKK} />
             <InfoPill label="Best for" value={spot.bestFor} />
             <InfoPill label="Gear idea" value={spot.gearSuggestion} />
-            <InfoPill label="Last reviewed" value={`${campsiteGuideLastReviewedAt} · Next review ${campsiteGuideNextReviewAt}`} />
+            <InfoPill label="Public source checked" value={spot.sourceCheckedAt ?? "To confirm"} />
           </div>
         </div>
       </section>
@@ -305,9 +303,12 @@ export default async function CampsiteSpotPage({ params }: PageProps) {
               ? "This campsite is currently not treated as an available option on AFFT because it is marked closed. Ask AFFT for open alternatives before planning the route."
               : "Campsite rules, fees and available lots can change. Ask AFFT to help confirm the practical details before you travel."}
           </p>
-          <p className="mt-3 text-sm text-white/45">Guide reviewed {campsiteGuideLastReviewedAt}. Scheduled for review every 90 days; always reconfirm before travel.</p>
+          <p className="mt-3 text-sm leading-6 text-white/60">{spot.reviewNote ?? "A source check is not confirmation of current opening or availability. Confirm pitches, facilities and prices for your dates."}</p>
+          {spot.activityEvidence ? <p className="mt-3 text-sm leading-6 text-white/60">{spot.activityEvidence}</p> : null}
           <div className="mt-6 flex flex-wrap gap-3">
-            {spot.sourceUrl ? (
+            {spot.tiktokUrl && spot.tiktokUrl !== spot.activitySourceUrl && spot.tiktokUrl !== spot.sourceUrl ? <a href={spot.tiktokUrl} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-5 py-3 text-sm font-bold text-white/70 hover:text-white">View TikTok</a> : null}
+            {spot.activitySourceUrl ? <a href={spot.activitySourceUrl} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-5 py-3 text-sm font-bold text-white/70 hover:text-white">View activity source</a> : null}
+            {spot.sourceUrl && spot.sourceUrl !== spot.activitySourceUrl ? (
               <a
                 href={spot.sourceUrl}
                 target="_blank"

@@ -4,8 +4,6 @@ import {
   campsiteRegionProfiles,
   campsiteRegions,
   campsiteSpots,
-  campsiteGuideLastReviewedAt,
-  campsiteGuideNextReviewAt,
   getCampsiteSpot,
   getZhCampsitePhotoCredit,
   makeZhCampsiteWhatsappLink,
@@ -141,7 +139,7 @@ export default async function ZhCampsiteSpotPage({ params }: PageProps) {
       name: spot.name,
       url: `${siteUrl}${spot.zhHref}`,
       image: spot.photoUrl,
-      description: profile.zhHighlight,
+      description: (spot.zhHighlight ?? profile.zhHighlight),
       address: {
         "@type": "PostalAddress",
         addressLocality: spot.location,
@@ -166,12 +164,12 @@ export default async function ZhCampsiteSpotPage({ params }: PageProps) {
         {
           "@type": "PropertyValue",
           name: "适合对象",
-          value: profile.zhBestFor,
+          value: (spot.zhBestFor ?? profile.zhBestFor),
         },
         {
           "@type": "PropertyValue",
           name: "AFFT 装备建议",
-          value: profile.zhGearSuggestion,
+          value: (spot.zhGearSuggestion ?? profile.zhGearSuggestion),
         },
       ],
     },
@@ -274,11 +272,11 @@ export default async function ZhCampsiteSpotPage({ params }: PageProps) {
           </article>
 
           <div className="grid gap-4">
-            <InfoPill label="最后复核" value={`${campsiteGuideLastReviewedAt} · 下次 ${campsiteGuideNextReviewAt}`} />
+            <InfoPill label="公开资料查阅" value={spot.sourceCheckedAt ?? "待确认"} />
             {isClosed ? <InfoPill label="目前状态" value="已关闭" /> : null}
-            <InfoPill label="从 KK 出发" value={spot.driveFromKK} />
-            <InfoPill label="适合对象" value={profile.zhBestFor} />
-            <InfoPill label="装备建议" value={profile.zhGearSuggestion} />
+            <InfoPill label="从 KK 出发" value={zhDriveTime(spot.driveFromKK)} />
+            <InfoPill label="适合对象" value={(spot.zhBestFor ?? profile.zhBestFor)} />
+            <InfoPill label="装备建议" value={(spot.zhGearSuggestion ?? profile.zhGearSuggestion)} />
           </div>
         </div>
       </section>
@@ -289,12 +287,12 @@ export default async function ZhCampsiteSpotPage({ params }: PageProps) {
           text={
             isClosed
               ? (spot.zhStatusNote ?? "这个营地目前已标记为关闭。")
-              : profile.zhHighlight
+              : (spot.zhHighlight ?? profile.zhHighlight)
           }
         />
-        <DetailBlock title="注意" text={profile.zhWatchOut} />
-        <DetailBlock title="营地费" text={spot.feeNote} />
-        <DetailBlock title="入场费" text={spot.entranceNote} />
+        <DetailBlock title="注意" text={(spot.zhWatchOut ?? profile.zhWatchOut)} />
+        <DetailBlock title="营地费" text={spot.zhFeeNote ?? spot.feeNote} />
+        <DetailBlock title="入场费" text={spot.zhEntranceNote ?? spot.entranceNote} />
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-10 md:px-10">
@@ -307,8 +305,12 @@ export default async function ZhCampsiteSpotPage({ params }: PageProps) {
               ? "这个营地目前不再当成 AFFT 可推荐选项，因为公开资料显示已经关闭。出发前请先询问 AFFT 其他还在营业的替代营地。"
               : "营地规则、费用和营位状态可能会变。出发前建议先通过 WhatsApp 让 AFFT 协助确认实际细节。"}
           </p>
+          <p className="mt-3 text-sm leading-6 text-white/60">{spot.zhReviewNote ?? "公开来源查阅日期不代表当天已确认营业。请按出行日期确认营位、设施及收费。"}</p>
+          {spot.zhActivityEvidence ? <p className="mt-3 text-sm leading-6 text-white/60">{spot.zhActivityEvidence}</p> : null}
           <div className="mt-6 flex flex-wrap gap-3">
-            {spot.sourceUrl ? (
+            {spot.tiktokUrl && spot.tiktokUrl !== spot.activitySourceUrl && spot.tiktokUrl !== spot.sourceUrl ? <a href={spot.tiktokUrl} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-5 py-3 text-sm font-bold text-white/70 hover:text-white">查看 TikTok</a> : null}
+            {spot.activitySourceUrl ? <a href={spot.activitySourceUrl} target="_blank" rel="noreferrer" className="rounded-full border border-white/15 px-5 py-3 text-sm font-bold text-white/70 hover:text-white">查看经营动态来源</a> : null}
+            {spot.sourceUrl && spot.sourceUrl !== spot.activitySourceUrl ? (
               <a
                 href={spot.sourceUrl}
                 target="_blank"
@@ -437,7 +439,7 @@ function MissingPhotoFrame({
 }
 
 function getZhAfftFitText(spot: CampsiteSpot) {
-  return `${spot.name} 从 KK 出发大约是 ${spot.driveFromKK}。进入这个页面后，可以先看适合对象、注意事项和装备方向，再让 AFFT 协助确认。`;
+  return `${spot.name} 从亚庇市区出发，预计车程${zhDriveTime(spot.driveFromKK)}。实际时间取决于天气、交通和进场道路；请在出发前确认。`;
 }
 
 function getZhClosedAfftFitText(spot: CampsiteSpot, regionLabel: string) {
@@ -466,4 +468,8 @@ function DetailBlock({ title, text }: { title: string; text: string }) {
       <p className="mt-3 leading-7 text-white/70">{text}</p>
     </article>
   );
+}
+
+function zhDriveTime(value: string) {
+  return value.replace("About ", "约 ").replace(" min from central KK", " 分钟").replace(" hr from central KK", " 小时");
 }
