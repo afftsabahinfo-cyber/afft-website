@@ -11,6 +11,7 @@ export type RentItProductLocale = "en" | "zh-Hans";
 
 const siteUrl = "https://afft.club";
 const aeroCumulusShellSlug = "snow-peak-aero-cumulus-shell-tp-480";
+const landLockXSlug = "snow-peak-land-lock-x-tp-672";
 
 const aeroCumulusShellPhotoSource =
   "https://ec.snowpeak.co.jp/item/SNP0126A0027?clr_id=101";
@@ -97,6 +98,7 @@ export function getRentItProductPageCopy(
 ) {
   const price = formatRentItPrice(product, locale);
   const isAeroCumulusShell = product.slug === aeroCumulusShellSlug;
+  const isLandLockX = product.slug === landLockXSlug;
   const inclusions = product.confirmedInclusions?.filter(Boolean).slice(0, 5) ?? [];
   const photoSource = isAeroCumulusShell ? aeroCumulusShellPhotoSource : undefined;
 
@@ -105,12 +107,18 @@ export function getRentItProductPageCopy(
       eyebrow: `${product.series} · 沙巴租借`,
       directAnswer: isAeroCumulusShell
         ? `在沙巴租借 ${product.officialName} 充气帐篷，${price}。适合家庭和自驾露营，配有大面积网窗，租借包含地布与气泵。`
+        : isLandLockX
+          ? `在沙巴向 AFFT 租借 ${product.officialName} 双室帐篷，${price}。有独立客厅和睡房，内帐可按两人或四人配置。`
         : `在沙巴向 AFFT 租借 ${product.officialName}，${price}。不用购买整套装备，也能享受更舒服、更轻松的户外体验。`,
       experience: isAeroCumulusShell
         ? "收纳尺寸约 94 × 38 × 40 厘米，含气泵约 24 公斤。TPU 透明门、独立睡眠内帐及内垫需另询。"
+        : isLandLockX
+          ? "内帐可装在左右任一侧，大面积网窗有助通风。整套约 25.5 公斤，适合自驾。预订前请向 AFFT 确认营位空间、营钉和搭建安排；内垫、地布和炉具不包含。"
         : "AFFT 把好产品租给客人，让露营、旅行和内容创作更容易开始。告诉我们日期、人数和用途，我们会帮你配对。",
       inclusions: isAeroCumulusShell
         ? ["TP-480 充气帐篷（含外帐与内层帐布）", "地布", "手动气泵", "门檐支架", "风绳及收纳袋"]
+        : isLandLockX
+          ? ["TP-672 外帐", "可切换两人或四人的睡眠内帐", "遮阳顶罩", "整套帐篷支架与风绳", "帐篷及支架收纳袋与杂物袋"]
         : inclusions,
       photoSource,
       photoCredit: "产品照片：Snow Peak Japan",
@@ -145,8 +153,10 @@ export function getRentItProductPageCopy(
       : `Rent ${product.officialName} from AFFT in Sabah — ${price}. Enjoy better gear without buying the full setup.`,
     experience: isAeroCumulusShell
       ? "Mesh panels help with airflow. It packs to 94 × 38 × 40 cm and weighs about 24 kg with the pump. Ask AFFT separately if you need the optional TPU door set, a Shelter Inner Duo sleeping tent, or an inner mat."
+      : isLandLockX
+        ? "The sleeping room fits either side and can be set up for two or four people. The kit weighs about 25.5 kg. Check pitch space, pegs and setup with AFFT before booking. The optional inner mat, groundsheet and stove are not included."
       : firstUsefulSentence(product.publicDescription),
-    inclusions,
+    inclusions: isLandLockX ? product.confirmedInclusions ?? [] : inclusions,
     photoSource,
     photoCredit: "Product photo: Snow Peak Japan",
     uses: product.bestFor.slice(0, 4),
