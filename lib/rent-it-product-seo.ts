@@ -13,9 +13,6 @@ const siteUrl = "https://afft.club";
 const aeroCumulusShellSlug = "snow-peak-aero-cumulus-shell-tp-480";
 const landLockXSlug = "snow-peak-land-lock-x-tp-672";
 
-const aeroCumulusShellPhotoSource =
-  "https://ec.snowpeak.co.jp/item/SNP0126A0027?clr_id=101";
-
 const productDisplayImageOverrides: Record<string, string> = {
   "philips-tb8501-55l-outdoor-refrigerator-set":
     "/images/rent-it/philips-tb8501-55l-outdoor-refrigerator-set.gif",
@@ -100,7 +97,6 @@ export function getRentItProductPageCopy(
   const isAeroCumulusShell = product.slug === aeroCumulusShellSlug;
   const isLandLockX = product.slug === landLockXSlug;
   const inclusions = product.confirmedInclusions?.filter(Boolean).slice(0, 5) ?? [];
-  const photoSource = isAeroCumulusShell ? aeroCumulusShellPhotoSource : undefined;
 
   if (locale === "zh-Hans") {
     return {
@@ -120,8 +116,7 @@ export function getRentItProductPageCopy(
         : isLandLockX
           ? ["TP-672 外帐", "可切换两人或四人的睡眠内帐", "遮阳顶罩", "整套帐篷支架与风绳", "帐篷及支架收纳袋与杂物袋"]
         : inclusions,
-      photoSource,
-      photoCredit: "产品照片：Snow Peak Japan",
+      photoCredit: isAeroCumulusShell ? "AFFT 营地实拍" : undefined,
       uses: getLocalizedRentItBestFor(
         product.bestFor,
         product.series,
@@ -157,8 +152,7 @@ export function getRentItProductPageCopy(
         ? "The sleeping room fits either side and can be set up for two or four people. The kit weighs about 25.5 kg. Check pitch space, pegs and setup with AFFT before booking. The optional inner mat, groundsheet and stove are not included."
       : firstUsefulSentence(product.publicDescription),
     inclusions: isLandLockX ? product.confirmedInclusions ?? [] : inclusions,
-    photoSource,
-    photoCredit: "Product photo: Snow Peak Japan",
+    photoCredit: isAeroCumulusShell ? "Campsite photo by AFFT" : undefined,
     uses: product.bestFor.slice(0, 4),
     price,
     priceLabel: "Public rental price",

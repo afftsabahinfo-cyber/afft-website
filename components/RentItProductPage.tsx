@@ -226,10 +226,8 @@ export function RentItProductPage({
                     : "AFFT confirms the set photo on WhatsApp. No placeholder product image is used."}
                 </div>
               )}
-              {copy.photoSource ? (
-                <a className="mt-3 inline-block text-sm text-white/70 underline" href={copy.photoSource}>
-                  {copy.photoCredit}
-                </a>
+              {copy.photoCredit ? (
+                <p className="mt-3 text-sm text-white/70">{copy.photoCredit}</p>
               ) : null}
             </div>
           </div>
