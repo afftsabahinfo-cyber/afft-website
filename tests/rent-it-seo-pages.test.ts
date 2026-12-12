@@ -188,15 +188,15 @@ test("the Snow Peak TP-480 has bilingual product pages with public rental detail
   assert.equal(product.publicPrice, "From RM499 / day");
   assert.equal(getRentItProductPath(product, "en"), "/rent-it/snow-peak-aero-cumulus-shell-tp-480");
   assert.equal(getRentItProductPath(product, "zh-Hans"), "/zh/rent-it/snow-peak-aero-cumulus-shell-tp-480");
-  assert.match(getRentItProductDisplayImage(product), /^https:\/\/media\.afft\.club\/rent-it\/.+\.webp$/u);
+  assert.equal(getRentItProductDisplayImage(product), "https://afft.club/images/rent-it/snow-peak-aero-cumulus-shell-tp-480-afft-field.webp");
   const english = getRentItProductPageCopy(product, "en");
   const chinese = getRentItProductPageCopy(product, "zh-Hans");
   assert.ok(english.inclusions.includes("Manual air pump"));
   assert.ok(chinese.inclusions.includes("手动气泵"));
   assert.match(chinese.directAnswer, /充气帐篷.*RM499/u);
   assert.match(english.experience, /Optional TPU door set/iu);
-  assert.equal(english.photoSource, "https://ec.snowpeak.co.jp/item/SNP0126A0027?clr_id=101");
-  assert.equal(chinese.photoSource, english.photoSource);
+  assert.equal(english.photoCredit, "Campsite photo by AFFT");
+  assert.equal(chinese.photoCredit, "AFFT 营地实拍");
 });
 
 test("the Land Lock X uses the approved rental rate and AFFT field photo in both locales", () => {
@@ -215,8 +215,8 @@ test("the Land Lock X uses the approved rental rate and AFFT field photo in both
   assert.match(english.experience, /two or four people/u);
   assert.match(chinese.directAnswer, /双室帐篷.*RM599/u);
   assert.ok(chinese.inclusions.includes("可切换两人或四人的睡眠内帐"));
-  assert.equal(english.photoSource, undefined);
-  assert.equal(chinese.photoSource, undefined);
+  assert.equal(english.photoCredit, undefined);
+  assert.equal(chinese.photoCredit, undefined);
 });
 
 test("the public snapshot excludes private procurement prices", () => {

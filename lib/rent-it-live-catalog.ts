@@ -237,7 +237,21 @@ export async function loadRentItCatalog({
       return { catalog: fallbackCatalog, live: false };
     }
 
-    return { catalog: value, live: true };
+    // Use the approved field image if the live catalog still references
+    // the original Snow Peak TP-480 stock image.
+    const fieldPhoto = fallbackCatalog.products.find(
+      (product) => product.productId === "AFFT-RENT-TENT-006",
+    );
+    const products = fieldPhoto
+      ? value.products.map((product) =>
+          product.productId === fieldPhoto.productId &&
+          product.slug === fieldPhoto.slug &&
+          product.image.includes("/afft-snow-peak-tp-480-official-jpg/")
+            ? { ...product, image: fieldPhoto.image, altText: fieldPhoto.altText }
+            : product,
+        )
+      : value.products;
+    return { catalog: { ...value, products }, live: true };
   } catch {
     return { catalog: fallbackCatalog, live: false };
   }
