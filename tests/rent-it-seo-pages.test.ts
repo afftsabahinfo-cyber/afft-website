@@ -235,6 +235,21 @@ test("the OPOLAR 12-inch fan has separate bilingual rental pages", () => {
   ]);
 });
 
+test("JBL PartyBox has bilingual rental listings with two microphones", () => {
+  const product = activeRentItSeoProducts.find(
+    (item) => item.productId === "AFFT-RENT-LIFESTYLE-033",
+  );
+  assert.ok(product);
+  assert.equal(product.series, "Camp Lifestyle Series");
+  assert.equal(product.publicPrice, "From RM99 / day");
+  assert.equal(getRentItProductPath(product, "en"), "/rent-it/jbl-partybox-on-the-go-2-plus");
+  assert.equal(getRentItProductPath(product, "zh-Hans"), "/zh/rent-it/jbl-partybox-on-the-go-2-plus");
+  assert.match(getRentItProductDisplayImage(product), /^https:\/\/media\.afft\.club\/rent-it\/.+\.webp$/u);
+  assert.ok(getRentItProductPageCopy(product, "en").inclusions.includes("2 × JBL wireless microphones"));
+  assert.ok(getRentItProductPageCopy(product, "zh-Hans").inclusions.includes("2 支 JBL 无线麦克风"));
+  assert.doesNotMatch(JSON.stringify(product), /(?:RM|MYR)\s*2,?199\b|procurement|internalNote/iu);
+});
+
 test("the public snapshot excludes private procurement prices", () => {
   const snapshot = readFileSync(
     new URL("../lib/rent-it-fallback-snapshot.json", import.meta.url),
