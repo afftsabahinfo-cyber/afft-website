@@ -12,6 +12,7 @@ export type RentItProductLocale = "en" | "zh-Hans";
 const siteUrl = "https://afft.club";
 const aeroCumulusShellSlug = "snow-peak-aero-cumulus-shell-tp-480";
 const landLockXSlug = "snow-peak-land-lock-x-tp-672";
+const opolarTwelveInchFanSlug = "opolar-12-inch-rechargeable-camping-fan";
 
 const productDisplayImageOverrides: Record<string, string> = {
   "philips-tb8501-55l-outdoor-refrigerator-set":
@@ -96,6 +97,7 @@ export function getRentItProductPageCopy(
   const price = formatRentItPrice(product, locale);
   const isAeroCumulusShell = product.slug === aeroCumulusShellSlug;
   const isLandLockX = product.slug === landLockXSlug;
+  const isOpolarTwelveInchFan = product.slug === opolarTwelveInchFanSlug;
   const inclusions = product.confirmedInclusions?.filter(Boolean).slice(0, 5) ?? [];
 
   if (locale === "zh-Hans") {
@@ -105,16 +107,22 @@ export function getRentItProductPageCopy(
         ? `在沙巴租借 ${product.officialName} 充气帐篷，${price}。适合家庭和自驾露营，配有大面积网窗，租借包含地布与气泵。`
         : isLandLockX
           ? `在沙巴向 AFFT 租借 ${product.officialName} 双室帐篷，${price}。有独立客厅和睡房，内帐可按两人或四人配置。`
+        : isOpolarTwelveInchFan
+          ? `在沙巴租借 OPOLAR 12 寸充电露营风扇，${price}。适合营地餐桌或有遮蔽的帐篷前厅。`
         : `在沙巴向 AFFT 租借 ${product.officialName}，${price}。不用购买整套装备，也能享受更舒服、更轻松的户外体验。`,
       experience: isAeroCumulusShell
         ? "收纳尺寸约 94 × 38 × 40 厘米，含气泵约 24 公斤。TPU 透明门、独立睡眠内帐及内垫需另询。"
         : isLandLockX
           ? "内帐可装在左右任一侧，大面积网窗有助通风。整套约 25.5 公斤，适合自驾。预订前请向 AFFT 确认营位空间、营钉和搭建安排；内垫、地布和炉具不包含。"
+        : isOpolarTwelveInchFan
+          ? "随附产品图标示电池容量为 30,000 mAh。续航会随风速和电池状态而变；租借前请向 AFFT 确认充电配件。使用时请保持风扇和充电接口干燥。"
         : "AFFT 把好产品租给客人，让露营、旅行和内容创作更容易开始。告诉我们日期、人数和用途，我们会帮你配对。",
       inclusions: isAeroCumulusShell
         ? ["TP-480 充气帐篷（含外帐与内层帐布）", "地布", "手动气泵", "门檐支架", "风绳及收纳袋"]
         : isLandLockX
           ? ["TP-672 外帐", "可切换两人或四人的睡眠内帐", "遮阳顶罩", "整套帐篷支架与风绳", "帐篷及支架收纳袋与杂物袋"]
+        : isOpolarTwelveInchFan
+          ? ["1 台 OPOLAR 12 寸充电露营风扇（含支架）"]
         : inclusions,
       photoCredit: isAeroCumulusShell ? "AFFT 营地实拍" : undefined,
       uses: getLocalizedRentItBestFor(
