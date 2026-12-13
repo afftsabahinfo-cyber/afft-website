@@ -219,6 +219,22 @@ test("the Land Lock X uses the approved rental rate and AFFT field photo in both
   assert.equal(chinese.photoCredit, undefined);
 });
 
+test("the OPOLAR 12-inch fan has separate bilingual rental pages", () => {
+  const product = activeRentItSeoProducts.find(
+    (item) => item.productId === "AFFT-RENT-LIFESTYLE-032",
+  );
+  assert.ok(product);
+  assert.equal(product.series, "Camp Lifestyle Series");
+  assert.equal(product.publicPrice, "From RM19 / day");
+  assert.equal(getRentItProductPath(product, "en"), "/rent-it/opolar-12-inch-rechargeable-camping-fan");
+  assert.equal(getRentItProductPath(product, "zh-Hans"), "/zh/rent-it/opolar-12-inch-rechargeable-camping-fan");
+  assert.match(getRentItProductDisplayImage(product), /^https:\/\/media\.afft\.club\/rent-it\/afft-opolar-12-inch-camping-fan-jpg\/.+\.webp$/u);
+  assert.match(getRentItProductPageCopy(product, "zh-Hans").directAnswer, /12 寸充电露营风扇.*RM19/u);
+  assert.deepEqual(getRentItProductPageCopy(product, "zh-Hans").inclusions, [
+    "1 台 OPOLAR 12 寸充电露营风扇（含支架）",
+  ]);
+});
+
 test("the public snapshot excludes private procurement prices", () => {
   const snapshot = readFileSync(
     new URL("../lib/rent-it-fallback-snapshot.json", import.meta.url),
