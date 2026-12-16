@@ -1,3 +1,4 @@
+import { RentItPicks } from "@/components/RentItPicks";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RentItProductPage } from "@/components/RentItProductPage";
@@ -44,7 +45,6 @@ const featuredProductBySlug: Record<string, string> = {
   "creator-series": "dji-pocket-4-creator-combo",
   "camp-lifestyle-series": "yaber-t2-plus-projector",
   "premium-camp-series": "helinox-solo-full-set",
-  "tent-experience-series": "black-dog-modular-tent-system",
 };
 
 export function generateStaticParams() {
@@ -139,12 +139,13 @@ export default async function ZhRentSeriesPage({ params }: PageProps) {
               </a>
             </div>
 
-            <RentItSeriesFeaturedProduct
+            {series.slug === "tent-experience-series" ? <RentItPicks zh tentsOnly /> : (
+<RentItSeriesFeaturedProduct
               label="重点装备"
               locale="zh-Hans"
               preferredSlug={featuredProduct}
               series={catalogSeries}
-            />
+            />)}
           </div>
         </div>
       </section>

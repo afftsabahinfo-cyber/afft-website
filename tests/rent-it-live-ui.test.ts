@@ -1,3 +1,4 @@
+import { defaultFilters, filterGear } from "../lib/rent-it-filters";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -328,4 +329,25 @@ test("English and Chinese Rent It route trees share one provider without compone
   );
   assert.doesNotMatch(routeSources, /\/api\/rent-it\/catalog/);
   assert.doesNotMatch(routeSources, /\bfetch\s*\(/);
+});
+
+test("gear search matches Chinese categories, hyphenated models and co-brands", () => {
+  const fan = fixtureProduct(0, fiveSeries[1], { officialName: "OPOLAR Camping Fan" });
+  const tent = fixtureProduct(1, fiveSeries[4], { officialName: "Snow Peak TP-672" });
+  const chair = fixtureProduct(2, fiveSeries[2], { officialName: "Snow Peak × Helinox Chair" });
+  const products = [fan, tent, chair];
+  assert.deepEqual(filterGear(products, { ...defaultFilters, query: "风扇" }), [fan]);
+  assert.deepEqual(filterGear(products, { ...defaultFilters, query: "tp672 帐篷" }), [tent]);
+  assert.deepEqual(filterGear(products, { ...defaultFilters, brand: "Helinox" }), [chair]);
+  assert.deepEqual(filterGear(products, { ...defaultFilters, brand: "Snow Peak", series: fiveSeries[4] }), [tent]);
+});
+
+test("price ordering preserves quote-only items at the end and never mutates input", () => {
+  const products = ["WhatsApp enquiry", "From RM1,050 / day", "From RM47.50 / day"].map(
+    (publicPrice, i) => fixtureProduct(i, fiveSeries[0], { publicPrice }),
+  );
+  const [quote, high, low] = products;
+  assert.deepEqual(filterGear(products, { ...defaultFilters, order: "desc" }), [high, low, quote]);
+  assert.deepEqual(filterGear(products, { ...defaultFilters, order: "asc" }), [low, high, quote]);
+  assert.deepEqual(products, [quote, high, low]);
 });
