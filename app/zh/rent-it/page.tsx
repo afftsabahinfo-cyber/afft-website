@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { RentItCatalogNoScriptFallback } from "@/components/RentItCatalogNoScriptFallback";
 import { RentItLivePriceGuide } from "@/components/RentItLivePriceGuide";
-import { RentItSeriesCards } from "@/components/RentItSeriesCards";
+import { RentItHowTo } from "@/components/RentItHowTo";
 import { ZhWhatsAppEnquiryBuilder } from "@/components/ZhWhatsAppEnquiryBuilder";
 import {
-  ZhInfoCard,
   ZhPageFinalCta,
-  ZhSectionHeading,
   ZhSiteFooter,
   ZhSiteTopNav,
 } from "@/components/ZhPageSections";
@@ -26,80 +24,70 @@ export const metadata: Metadata = {
   },
 };
 
-const whyRent = [
-  {
-    title: "先体验，不急着买",
-    text: "很多装备价格高、使用频率不固定。先租来配合行程，会比一开始买整套更实际。",
-  },
-  {
-    title: "按旅程选择",
-    text: "创作者设备、灯光、电源、咖啡、家具和帐篷适合不同玩法，AFFT 可以帮你先筛选。",
-  },
-  {
-    title: "WhatsApp 确认可用性",
-    text: "装备数量、状态、天数和押金指引需要 WhatsApp 确认，网站先帮你看清楚方向。",
-  },
-];
-
 export default function ZhRentItPage() {
   return (
-    <main lang="zh-Hans" className="min-h-screen bg-[#10140F] text-white">
+    <main
+      id="top"
+      lang="zh-Hans"
+      className="min-h-screen bg-[#10140F] text-white"
+    >
       <section className="px-6 py-8 md:px-10">
         <div className="mx-auto max-w-7xl">
           <ZhSiteTopNav />
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
+          <div className="mt-12 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#F3922B]">
                 AFFT Rent It Series
               </p>
-              <h1 className="mt-4 text-5xl font-bold leading-tight md:text-7xl">
-                不用先买整套装备，也能开始沙巴户外体验。
+              <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-6xl xl:text-7xl">
+                好装备，
+                <br />
+                <span className="text-[#F3922B]">不一定要拥有。</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-white/72 md:text-xl">
-                Rent It 适合旅行拍摄、露营生活、家庭户外、Glamping 和帐篷体验。
-                先浏览系列，再 WhatsApp 查询可用数量和适合组合。
+                从旅行摄影到神山露营，挑好装备，到亚庇 Jesselton Quay
+                取件，轻松出发。
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-6 flex flex-wrap gap-2 sm:gap-4">
                 <a
-                  href={makeWhatsappLink("你好 AFFT，我想了解 Rent It 装备租借。")}
+                  href={makeWhatsappLink(
+                    "你好 AFFT，我想了解 Rent It 装备租借。",
+                  )}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-[#F3922B] px-8 py-4 font-bold text-black"
+                  className="rounded-full bg-[#F3922B] px-4 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-bold text-black"
                 >
                   WhatsApp 询问 Rent It
                 </a>
                 <a
-                  href="#price-guide"
-                  className="rounded-full border border-white/20 px-8 py-4 font-bold text-white"
+                  href="#gear-search"
+                  className="rounded-full border border-white/20 px-4 py-3 text-sm sm:px-8 sm:py-4 sm:text-base font-bold text-white"
                 >
-                  查看价格方向
+                  查找装备 ↓
                 </a>
               </div>
             </div>
 
-            <RentItSeriesCards locale="zh-Hans" />
+            <a
+              href="#gear-search"
+              className="relative block overflow-hidden rounded-[2rem]"
+            >
+              <img
+                src="/images/rent-it/snow-peak-aero-cumulus-shell-tp-480-afft-field.webp"
+                alt="Snow Peak Aero Cumulus Shell TP-480"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 px-6 pb-5 pt-16 text-sm font-bold tracking-widest">
+                SNOW PEAK · TP-480
+              </span>
+            </a>
           </div>
+          <RentItLivePriceGuide locale="zh-Hans" />
+          <RentItCatalogNoScriptFallback locale="zh-Hans" />
+          <RentItHowTo zh />
         </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
-        <ZhSectionHeading
-          small="为什么租"
-          big="Rent It 的重点是让行程更容易成交，而不是做复杂系统。"
-        />
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {whyRent.map((item) => (
-            <ZhInfoCard key={item.title} title={item.title} text={item.text} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 pb-16 md:px-10">
-        <RentItLivePriceGuide locale="zh-Hans" />
-        <RentItCatalogNoScriptFallback locale="zh-Hans" />
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">

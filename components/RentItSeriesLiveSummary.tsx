@@ -99,7 +99,7 @@ export function RentItSeriesMetrics({
     >
       <RentItInfoCard
         tone="orange"
-        title={locale === "zh-Hans" ? "Active 产品" : "Active Products"}
+        title={locale === "zh-Hans" ? "可租装备" : "Active Products"}
         text={
           loading
             ? locale === "zh-Hans"

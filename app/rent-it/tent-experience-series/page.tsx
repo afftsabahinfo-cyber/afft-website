@@ -1,8 +1,8 @@
+import { RentItPicks } from "@/components/RentItPicks";
 import type { Metadata } from "next";
 import { RentItCatalogNoScriptFallback } from "@/components/RentItCatalogNoScriptFallback";
 import { RentItLivePriceGuide } from "@/components/RentItLivePriceGuide";
 import {
-  RentItSeriesFeaturedProduct,
   RentItSeriesMetrics,
 } from "@/components/RentItSeriesLiveSummary";
 import { makeWhatsappLink, seriesPageSummaries } from "@/lib/rent-it-data";
@@ -65,11 +65,7 @@ export default function TentExperienceSeriesPage() {
             </a>
           </div>
 
-          <RentItSeriesFeaturedProduct
-            label="Featured Tent Anchor"
-            preferredSlug="black-dog-modular-tent-system"
-            series="Tent Experience Series"
-          />
+          <RentItPicks zh={false} tentsOnly />
         </div>
 
         <RentItSeriesMetrics series="Tent Experience Series" />

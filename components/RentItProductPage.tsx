@@ -118,8 +118,8 @@ export function RentItProductPage({
     ? "日期与数量需由 AFFT 确认。"
     : product.availability;
   const whatsappMessage = isChinese
-    ? `你好 AFFT，我想租借 ${product.officialName}（${copy.price}）。请帮我确认日期、可用数量和取还方式。`
-    : `Hi AFFT, I want to rent ${product.officialName} (${product.publicPrice}). Please confirm the dates, available quantity and pickup or delivery.`;
+    ? `你好 AFFT，我想租借 ${product.officialName}（${copy.price}）。请帮我确认日期、可用数量、押金和取还方式。`
+    : `Hi AFFT, I want to rent ${product.officialName} (${product.publicPrice}). Please confirm availability, deposit and collection arrangements for my dates.`;
 
   return (
     <main
